@@ -1,0 +1,62 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-primary: "Roboto Mono", monospace;
+}
+
+@layer components {
+  .input-base {
+    @apply rounded-2xl border bg-white/70 px-4 tracking-wider text-gray-500/60 transition-all duration-100;
+  }
+
+  .input-dashed {
+    @apply w-36 border-gray-100 py-1 focus:outline-2 focus:outline-amber-100 focus:outline-dashed sm:w-48 md:w-72 lg:focus:w-80;
+  }
+
+  .input-solid {
+    @apply w-72 border-stone-400/50 py-2.5 ring-offset-2 focus:ring focus:ring-yellow-500 focus:outline-none;
+  }
+  .input-order {
+    @apply rounded-full py-1.25;
+  }
+
+  .loader {
+    width: 45px;
+    aspect-ratio: 0.75;
+    --c: no-repeat linear-gradient(theme(colors.stone.800) 0 0);
+    background:
+      var(--c) 0% 50%,
+      var(--c) 50% 50%,
+      var(--c) 100% 50%;
+    background-size: 20% 50%;
+    animation: loading 1s infinite linear;
+  }
+
+  @keyframes loading {
+    20% {
+      background-position:
+        0% 0%,
+        50% 50%,
+        100% 50%;
+    }
+    40% {
+      background-position:
+        0% 100%,
+        50% 0%,
+        100% 50%;
+    }
+    60% {
+      background-position:
+        0% 50%,
+        50% 100%,
+        100% 0%;
+    }
+    80% {
+      background-position:
+        0% 50%,
+        50% 50%,
+        100% 100%;
+    }
+  }
+}
